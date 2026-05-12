@@ -234,3 +234,29 @@ watch -n 1 -t kubectl get nodes
 watch -n 1 -t kubectl get jobs
 watch -n 1 -t kubectl get pods
 ```
+
+---
+
+## Alternative: SNS + Lambda (04_sns-lambda-app)
+
+As an alternative to the EKS/KEDA approach, you can use SNS and Lambda for a more serverless architecture.
+
+### 01. Architecture
+- **SNS Topic**: Receives messages.
+- **Lambda Function**: Triggered by SNS, extracts the message, and stores it in the S3 bucket.
+
+### 02. Testing the SNS-based solution
+Run the following command to trigger the Lambda by sending a message to the SNS Topic:
+
+```bash
+aws sns publish --topic-arn <your_sns_topic_arn> --message "Hello from SNS to S3 via Lambda!"
+```
+
+### 03. Verification
+Run the following command to view the file in the S3 bucket:
+
+```bash
+aws s3 ls s3://<your_bucketname>
+```
+
+Should return a file named `sns-YYYY-MM-DD-HH-MM-SS.txt`.
